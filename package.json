@@ -28,9 +28,9 @@
     "sharp": "^0.35.5"
   },
   "devDependencies": {
-    "oxfmt": "^0.71.0",
+    "oxfmt": "^0.81.0",
     "oxlint": "^1.86.0",
-    "oxlint-tsgolint": "^7.0.2003",
+    "oxlint-tsgolint": "^7.0.2009",
     "typescript": "^7.0.2",
     "vite": "^8.3.7",
     "wrangler": "^4.160.0"
