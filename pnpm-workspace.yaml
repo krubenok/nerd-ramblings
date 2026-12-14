@@ -14,7 +14,7 @@ verifyDepsBeforeRun: error
 allowBuilds:
   esbuild@0.28.1: true
   esbuild@0.28.2: true
-  workerd@1.20261127.1: true
+  workerd@1.20261203.1: true
 
 minimumReleaseAgeExclude:
   - astro@7.3.5
