@@ -8,18 +8,12 @@ updates:
       interval: weekly
       day: monday
     groups:
-      astro:
+      npm-minor-patch:
         patterns:
-          - astro
-          - "@astrojs/*"
-      oxc:
-        patterns:
-          - oxfmt
-          - oxlint
-          - oxlint-tsgolint
-      cloudflare:
-        patterns:
-          - wrangler
+          - "*"
+        update-types:
+          - minor
+          - patch
 
   - package-ecosystem: github-actions
     directory: /
@@ -28,3 +22,10 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    groups:
+      actions-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
