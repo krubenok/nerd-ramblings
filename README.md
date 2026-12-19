@@ -15,7 +15,7 @@ Cloudflare Workers.
   domain, preview URLs, HTML routing, and 404 behavior.
 - **GitHub Actions** validates every change, while Cloudflare Workers Builds owns preview and
   production deployments through its native GitHub integration.
-- **pnpm 11** provides strict, reproducible dependency installation locally, in GitHub Actions,
+- **pnpm 12** provides strict, reproducible dependency installation locally, in GitHub Actions,
   and in Cloudflare Workers Builds.
 - **Oxlint + tsgolint** applies correctness, suspicious, pedantic, performance, and style rules as
   errors. Type-aware linting and TypeScript diagnostics are always enabled.
@@ -28,10 +28,10 @@ JavaScript.
 
 ## Development
 
-Use Node 24 (the current project runtime; Astro 7 requires Node 22.12 or newer):
+Use the Node 26 LTS release in `.node-version` and the pnpm version in `package.json`.
 
 ```sh
-corepack enable pnpm
+npm install --global pnpm@12.30.1
 pnpm install --frozen-lockfile
 pnpm dev
 ```
@@ -45,8 +45,8 @@ pnpm check        # Format check, lint, content validation, and production build
 pnpm preview      # Preview the generated production output
 ```
 
-The `packageManager` field pins pnpm 11.17.0 through Corepack, and the committed
-`pnpm-lock.yaml` makes local and CI installs reproducible.
+GitHub Actions reads `.node-version` and the `packageManager` field directly. Keep the Cloudflare
+`PNPM_VERSION` build variable in sync when updating pnpm.
 
 ## Writing
 
@@ -84,7 +84,7 @@ The Worker build settings are:
 - Deploy command: `pnpm exec wrangler deploy`
 - Non-production branch deploy command: `pnpm exec wrangler versions upload`
 - Root directory: `/`
-- Build variable: `PNPM_VERSION=11.17.0`
+- Build variable: `PNPM_VERSION=12.30.1`
 - Build cache: enabled (including pnpm's `.pnpm-store`)
 
 `wrangler.jsonc` declares `nerd-ramblings.com` as a Worker Custom Domain. The first production
@@ -129,7 +129,7 @@ Cloudflare architecture.
 - [Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/)
 - [Cloudflare Workers build image](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)
 - [Cloudflare GitHub integration](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/github-integration/)
-- [pnpm installation and Corepack](https://pnpm.io/installation#using-corepack)
+- [pnpm installation](https://pnpm.io/installation)
 - [pnpm continuous integration](https://pnpm.io/continuous-integration#github-actions)
 - [Vite 8 release](https://vite.dev/blog/announcing-vite8)
 - [Vite+ getting started](https://viteplus.dev/guide/)
