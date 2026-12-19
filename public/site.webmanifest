@@ -4,8 +4,8 @@
   "description": "Technology, infrastructure, and product notes from Kyle Rubenok.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6f1e8",
-  "theme_color": "#14110f",
+  "background_color": "#faf8f3",
+  "theme_color": "#191817",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",

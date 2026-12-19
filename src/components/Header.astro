@@ -1,37 +1,34 @@
 ---
 import SITE from "../config/site";
 
-const { pathname } = Astro.url;
-const isCurrent = (href: string): boolean => {
-  if (href === "/") {
-    return pathname === href;
-  }
+interface Props {
+  article: boolean;
+}
 
-  return pathname === href || pathname.startsWith(`${href}/`);
-};
-const getAriaCurrent = (href: string): "page" | undefined => {
-  if (isCurrent(href)) {
+const { article } = Astro.props;
+const { pathname } = Astro.url;
+const getAriaCurrent = (href: string): "page" | "location" | undefined => {
+  if (pathname === href) {
     return "page";
   }
-
+  if (pathname.startsWith(`${href}/`) || (article && href === "/blog")) {
+    return "location";
+  }
   return undefined;
 };
 ---
 
-<header class="site-header">
+<header class="site-header" id="top">
   <a class="wordmark" href="/" aria-label={`${SITE.title}, home`}>
-    <span class="wordmark-mark" aria-hidden="true">NR</span>
-    <span>{SITE.title}</span>
+    <img src="/terminal.svg" alt="" width="34" height="34" />
+    {SITE.title}
   </a>
-
   <nav aria-label="Primary navigation">
     <ul>
       {
         SITE.navigation.map(({ label, href }) => (
           <li>
-            <a href={href} aria-current={getAriaCurrent(href)}>
-              {label}
-            </a>
+            <a href={href} aria-current={getAriaCurrent(href)}>{label}</a>
           </li>
         ))
       }

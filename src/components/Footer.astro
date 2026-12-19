@@ -1,19 +1,16 @@
 ---
 import SITE from "../config/site";
+import SocialLinks from "./SocialLinks.astro";
 ---
 
 <footer class="site-footer">
-  <div>
-    <p>Thoughts on technology, infrastructure, and making complicated systems useful.</p>
-    <p class="muted">© {new Date().getFullYear()} {SITE.author}. Built with Astro on Cloudflare.</p>
-  </div>
-
-  <nav aria-label="External links">
-    {
-      SITE.socials.map(({ label, href, rel }) => (
-        <a href={href} rel={rel ?? "noreferrer"}>{label}</a>
-      ))
-    }
-    <a href="/rss.xml">RSS</a>
-  </nav>
+  <span>© {new Date().getFullYear()} {SITE.author}</span>
+  {Astro.url.pathname === "/" ? (
+    <nav class="socials" aria-label="More writing">
+      <a href="/blog">All posts</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
+  ) : (
+    <SocialLinks />
+  )}
 </footer>
