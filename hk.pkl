@@ -1,0 +1,27 @@
+amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
+
+steps {
+  ["oxfmt"] {
+    glob = Builtins.oxfmt.glob
+    exclude = Builtins.oxfmt.exclude
+    check = "pnpm exec oxfmt --check --no-error-on-unmatched-pattern {{files}}"
+  }
+  ["arbitre"] {
+    glob = List(".github/**/*.yml", ".github/**/*.yaml", ".github/workflows/actions.lock", "**/action.{yml,yaml}")
+    check = "arbitre"
+  }
+}
+
+hooks {
+  ["pre-commit"] {
+    fix = false
+    stage = false
+    stash = "git"
+  }
+  ["pre-push"] {
+    steps {
+      ["site"] { check = "pnpm check" }
+    }
+  }
+}

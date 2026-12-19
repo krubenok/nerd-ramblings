@@ -28,24 +28,36 @@ JavaScript.
 
 ## Development
 
-Use the Node 26 LTS release in `.node-version` and the pnpm version in `package.json`.
+Install [mise](https://mise.jdx.dev/getting-started.html) and review `mise.toml`. From the
+repository root, run the following commands once per checkout.
 
 ```sh
-npm install --global pnpm@12.30.1
-pnpm install --frozen-lockfile
-pnpm dev
+mise trust
+mise install
+mise run setup
 ```
 
-Useful commands:
+The setup task installs dependencies from the frozen pnpm lockfile and registers
+[hk](https://hk.jdx.dev/) hooks in this repository. Before a commit, hk checks formatting on
+staged files and runs [Arbitre](https://github.com/jdx/arbitre) when workflow, action, or
+Dependabot files change. It leaves fixes and staging to you. Before a push, hk runs `pnpm check`.
+
+With mise activated in your shell, use the commands below. Otherwise prefix each with
+`mise exec --`, for example `mise exec -- pnpm dev`.
 
 ```sh
+pnpm dev          # Start the local Astro server
+hk check --all    # Check formatting and GitHub automation across the repo
+arbitre --online  # Include GitHub API checks, as in CI
 pnpm format       # Write Oxfmt-supported files
 pnpm lint         # Type-aware Oxlint + TypeScript diagnostics
 pnpm check        # Format check, lint, content validation, and production build
 pnpm preview      # Preview the generated production output
 ```
 
-GitHub Actions reads `.node-version` and the `packageManager` field directly. Keep the Cloudflare
+Mise reads Node from `.node-version` and pnpm from `package.json`'s `packageManager` field.
+Arbitre and hk are pinned in `mise.toml`. After changing a pin, run `mise lock` and commit
+`mise.lock` with the change. GitHub Actions installs the locked versions. Keep the Cloudflare
 `PNPM_VERSION` build variable in sync when updating pnpm.
 
 ## Writing
@@ -130,7 +142,7 @@ Cloudflare architecture.
 - [Cloudflare Workers build image](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)
 - [Cloudflare GitHub integration](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/github-integration/)
 - [pnpm installation](https://pnpm.io/installation)
-- [pnpm continuous integration](https://pnpm.io/continuous-integration#github-actions)
+- [mise in GitHub Actions](https://github.com/jdx/mise-action)
 - [Vite 8 release](https://vite.dev/blog/announcing-vite8)
 - [Vite+ getting started](https://viteplus.dev/guide/)
 - [Oxlint type-aware linting](https://oxc.rs/docs/guide/usage/linter/type-aware)
