@@ -21,22 +21,22 @@
     "deploy:preview": "pnpm check && wrangler versions upload"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/mdx": "^8.2.0",
     "@astrojs/rss": "^4.0.20",
-    "@astrojs/sitemap": "^3.7.7",
-    "astro": "^7.4.14",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.2",
     "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "oxfmt": "^0.82.0",
-    "oxlint": "^1.97.0",
-    "oxlint-tsgolint": "^7.0.2009",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.1",
-    "wrangler": "^4.171.1"
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "wrangler": "^4.176.0"
   },
   "engines": {
     "node": ">=26 <27"
   },
-  "packageManager": "pnpm@12.9.1"
+  "packageManager": "pnpm@12.30.1"
 }

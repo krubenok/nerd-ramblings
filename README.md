@@ -15,7 +15,7 @@ Cloudflare Workers.
   domain, preview URLs, HTML routing, and 404 behavior.
 - **GitHub Actions** validates every change, while Cloudflare Workers Builds owns preview and
   production deployments through its native GitHub integration.
-- **pnpm 11** provides strict, reproducible dependency installation locally, in GitHub Actions,
+- **pnpm 12** provides strict, reproducible dependency installation locally, in GitHub Actions,
   and in Cloudflare Workers Builds.
 - **Oxlint + tsgolint** applies correctness, suspicious, pedantic, performance, and style rules as
   errors. Type-aware linting and TypeScript diagnostics are always enabled.
@@ -28,25 +28,37 @@ JavaScript.
 
 ## Development
 
-Use Node 24 (the current project runtime; Astro 7 requires Node 22.12 or newer):
+Install [mise](https://mise.jdx.dev/getting-started.html) and review `mise.toml`. From the
+repository root, run the following commands once per checkout.
 
 ```sh
-corepack enable pnpm
-pnpm install --frozen-lockfile
-pnpm dev
+mise trust
+mise install
+mise run setup
 ```
 
-Useful commands:
+The setup task installs dependencies from the frozen pnpm lockfile and registers
+[hk](https://hk.jdx.dev/) hooks in this repository. Before a commit, hk checks formatting on
+staged files and runs [Arbitre](https://github.com/jdx/arbitre) when workflow, action, or
+Dependabot files change. It leaves fixes and staging to you. Before a push, hk runs `pnpm check`.
+
+With mise activated in your shell, use the commands below. Otherwise prefix each with
+`mise exec --`, for example `mise exec -- pnpm dev`.
 
 ```sh
+pnpm dev          # Start the local Astro server
+hk check --all    # Check formatting and GitHub automation across the repo
+arbitre --online  # Include GitHub API checks, as in CI
 pnpm format       # Write Oxfmt-supported files
 pnpm lint         # Type-aware Oxlint + TypeScript diagnostics
 pnpm check        # Format check, lint, content validation, and production build
 pnpm preview      # Preview the generated production output
 ```
 
-The `packageManager` field pins pnpm 11.17.0 through Corepack, and the committed
-`pnpm-lock.yaml` makes local and CI installs reproducible.
+Mise reads Node from `.node-version` and pnpm from `package.json`'s `packageManager` field.
+Arbitre and hk are pinned in `mise.toml`. After changing a pin, run `mise lock` and commit
+`mise.lock` with the change. GitHub Actions installs the locked versions. Keep the Cloudflare
+`PNPM_VERSION` build variable in sync when updating pnpm.
 
 ## Writing
 
@@ -84,7 +96,7 @@ The Worker build settings are:
 - Deploy command: `pnpm exec wrangler deploy`
 - Non-production branch deploy command: `pnpm exec wrangler versions upload`
 - Root directory: `/`
-- Build variable: `PNPM_VERSION=11.17.0`
+- Build variable: `PNPM_VERSION=12.30.1`
 - Build cache: enabled (including pnpm's `.pnpm-store`)
 
 `wrangler.jsonc` declares `nerd-ramblings.com` as a Worker Custom Domain. The first production
@@ -129,8 +141,8 @@ Cloudflare architecture.
 - [Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/)
 - [Cloudflare Workers build image](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)
 - [Cloudflare GitHub integration](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/github-integration/)
-- [pnpm installation and Corepack](https://pnpm.io/installation#using-corepack)
-- [pnpm continuous integration](https://pnpm.io/continuous-integration#github-actions)
+- [pnpm installation](https://pnpm.io/installation)
+- [mise in GitHub Actions](https://github.com/jdx/mise-action)
 - [Vite 8 release](https://vite.dev/blog/announcing-vite8)
 - [Vite+ getting started](https://viteplus.dev/guide/)
 - [Oxlint type-aware linting](https://oxc.rs/docs/guide/usage/linter/type-aware)

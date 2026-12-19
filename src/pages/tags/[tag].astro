@@ -33,7 +33,7 @@ const { label, posts } = Astro.props;
 
 <BaseLayout title={label} description={`Nerd Ramblings posts about ${label}.`}>
   <header class="page-header">
-    <p class="eyebrow">Topic</p>
+    <a href="/tags" class="text-link">← All topics</a>
     <h1>{label}</h1>
     <p>{posts.length} {posts.length === 1 ? "post" : "posts"} in this thread.</p>
   </header>

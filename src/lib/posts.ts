@@ -25,7 +25,7 @@ const getPublishedPosts = async (): Promise<Post[]> => {
 
 const formatPostDate = (date: Date): string =>
   new Intl.DateTimeFormat("en-US", {
-    dateStyle: "long",
+    dateStyle: "medium",
     timeZone: "UTC",
   }).format(date);
 
